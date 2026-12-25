@@ -4,6 +4,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include "backend_apt.h"
+#include "build.h"
 #include "configure.h"
 #include "distro.h"
 #include "extract.h"
@@ -81,5 +82,11 @@ int main(int argc, char *argv[])
     }
 
     printf("Geconfigureerd: %s\n", source_dir);
+    if (!build_kernel(source_dir, family)) {
+        fprintf(stderr, "Compileren van %s is mislukt\n", source_dir);
+        return EXIT_FAILURE;
+    }
+
+    printf("Klaar, de pakketten staan in work/\n");
     return EXIT_SUCCESS;
 }

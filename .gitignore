@@ -3,3 +3,4 @@
 *.tar.xz
 *.deb
 /work/
+build.log
