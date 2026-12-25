@@ -24,7 +24,7 @@ bool rpm_install_dependencies(void)
         "dnf", "install", "-y",
         "@development-tools", "gcc", "make", "bc", "bison", "flex",
         "openssl-devel", "elfutils-libelf-devel", "elfutils-devel",
-        "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod",
+        "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod", "dwarves",
         "python3", "python3-devel", "perl", "perl-devel", "m4",
         NULL
     };
@@ -43,7 +43,7 @@ bool rpm_install_dependencies(void)
         "pkexec", "dnf", "install", "-y",
         "@development-tools", "gcc", "make", "bc", "bison", "flex",
         "openssl-devel", "elfutils-libelf-devel", "elfutils-devel",
-        "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod",
+        "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod", "dwarves",
         "python3", "python3-devel", "perl", "perl-devel", "m4",
         NULL
     };
@@ -56,7 +56,7 @@ bool rpm_install_dependencies(void)
         "sudo", "dnf", "install", "-y",
         "@development-tools", "gcc", "make", "bc", "bison", "flex",
         "openssl-devel", "elfutils-libelf-devel", "elfutils-devel",
-        "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod",
+        "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod", "dwarves",
         "python3", "python3-devel", "perl", "perl-devel", "m4",
         NULL
     };
