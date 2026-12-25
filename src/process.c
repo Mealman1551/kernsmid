@@ -6,7 +6,7 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
-bool process_run(char *const arguments[])
+bool process_run_in_directory(char *const arguments[], const char *directory)
 {
     fflush(NULL);
 
@@ -18,6 +18,11 @@ bool process_run(char *const arguments[])
     }
 
     if (child == 0) {
+        if (directory != NULL && chdir(directory) != 0) {
+            perror(directory);
+            _exit(127);
+        }
+
         execvp(arguments[0], arguments);
         perror(arguments[0]);
         _exit(127);
@@ -33,4 +38,9 @@ bool process_run(char *const arguments[])
     }
 
     return WIFEXITED(status) && WEXITSTATUS(status) == 0;
+}
+
+bool process_run(char *const arguments[])
+{
+    return process_run_in_directory(arguments, NULL);
 }

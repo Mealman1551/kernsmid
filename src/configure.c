@@ -36,9 +36,9 @@ bool configure_kernel(const char *source_dir)
         !join_path(new_config, sizeof new_config, source_dir, "/.config") ||
         !join_path(config_tool, sizeof config_tool, source_dir, "/scripts/config")) {
         return false;
-        }
+    }
 
-        char *const copy[] = { "cp", "--", current_config, new_config, NULL };
+    char *const copy[] = { "cp", "--", current_config, new_config, NULL };
 
     char *const clear_keys[] = {
         config_tool, "--file", new_config,
@@ -47,7 +47,9 @@ bool configure_kernel(const char *source_dir)
         NULL
     };
 
-    char *const update[] = { "make", "-C", (char *)source_dir, "olddefconfig", NULL };
+    char *const update[] = { "make", "olddefconfig", NULL };
 
-    return process_run(copy) && process_run(clear_keys) && process_run(update);
+    return process_run(copy) &&
+           process_run(clear_keys) &&
+           process_run_in_directory(update, source_dir);
 }
