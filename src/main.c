@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include "backend_apt.h"
 #include "distro.h"
 #include "extract.h"
 
@@ -52,6 +53,10 @@ int main(int argc, char *argv[])
     }
 
     printf("Distributie: %s\n", distro_name(family));
+    if (family == DISTRO_DEBIAN && !apt_install_dependencies()) {
+        fprintf(stderr, "Dependencies niet geinstalleerd\n");
+        return EXIT_FAILURE;
+    }
         if (!extract_tarball(path, "work")) {
         fprintf(stderr, "Uitpakken van %s is mislukt\n", path);
         return EXIT_FAILURE;
