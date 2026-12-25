@@ -5,11 +5,18 @@
 
 static enum distro_family family_from_id(const char *id)
 {
-    if (strcmp(id, "debian") == 0 || strcmp(id, "ubuntu") == 0) {
+    if (strcmp(id, "debian") == 0 ||
+        strcmp(id, "ubuntu") == 0 ||
+        strcmp(id, "linuxmint") == 0 ||
+        strcmp(id, "mint") == 0) {
         return DISTRO_DEBIAN;
     }
 
-    if (strcmp(id, "fedora") == 0 || strcmp(id, "rhel") == 0) {
+    if (strcmp(id, "fedora") == 0 ||
+        strcmp(id, "rhel") == 0 ||
+        strcmp(id, "rocky") == 0 ||
+        strcmp(id, "almalinux") == 0 ||
+        strcmp(id, "centos") == 0) {
         return DISTRO_FEDORA;
     }
 
@@ -64,5 +71,5 @@ const char *distro_name(enum distro_family family)
         break;
     }
 
-    return "onbekend";
+    return "Unknown";
 }
