@@ -12,7 +12,7 @@ static bool join_path(char *result, size_t size, const char *left, const char *r
     int length = snprintf(result, size, "%s%s", left, right);
 
     if (length < 0 || (size_t)length >= size) {
-        fprintf(stderr, "Pad is te lang\n");
+        fprintf(stderr, "Path is too long\n");
         return false;
     }
 
