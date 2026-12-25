@@ -4,6 +4,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include "backend_apt.h"
+#include "configure.h"
 #include "distro.h"
 #include "extract.h"
 
@@ -63,5 +64,22 @@ int main(int argc, char *argv[])
     }
 
     printf("Uitgepakt in work/\n");
+    const char *slash = strrchr(path, '/');
+    const char *file_name = slash == NULL ? path : slash + 1;
+    int name_length = (int)(strlen(file_name) - strlen(".tar.xz"));
+    char source_dir[4096];
+    int length = snprintf(source_dir, sizeof source_dir, "work/%.*s", name_length, file_name);
+
+    if (length < 0 || (size_t)length >= sizeof source_dir) {
+        fprintf(stderr, "Pad is te lang\n");
+        return EXIT_FAILURE;
+    }
+
+    if (!configure_kernel(source_dir)) {
+        fprintf(stderr, "Configureren van %s is mislukt\n", source_dir);
+        return EXIT_FAILURE;
+    }
+
+    printf("Geconfigureerd: %s\n", source_dir);
     return EXIT_SUCCESS;
 }
