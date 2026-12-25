@@ -57,11 +57,10 @@ Install the C compiler and tools required to build Kernsmid:
 sudo dnf install gcc make
 ```
 
-At runtime, Kernsmid asks for permission to install missing kernel build
-dependencies through `pkexec` or `sudo` and `dnf`. Rocky Linux and RHEL may
-require repositories that provide development tools or kernel dependencies
-to be enabled before installation succeeds (for example, CRB on RHEL/Rocky
-9).
+At runtime, Kernsmid asks for permission to install kernel build dependencies
+as individual packages through `pkexec` or `sudo` and `dnf`. RHEL and Rocky
+Linux may require additional repositories for some dependencies (for example,
+CRB on RHEL/Rocky 9).
 
 ## Run
 

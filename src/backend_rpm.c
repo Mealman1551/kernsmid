@@ -22,7 +22,7 @@ bool rpm_install_dependencies(void)
 {
     char *const package_arguments[] = {
         "dnf", "install", "-y",
-        "@development-tools", "gcc", "make", "bc", "bison", "flex",
+        "gcc", "make", "bc", "bison", "flex",
         "openssl-devel", "elfutils-libelf-devel", "elfutils-devel",
         "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod", "dwarves",
         "python3", "python3-devel", "perl", "perl-devel", "m4",
@@ -41,7 +41,7 @@ bool rpm_install_dependencies(void)
 
     char *const pkexec_arguments[] = {
         "pkexec", "dnf", "install", "-y",
-        "@development-tools", "gcc", "make", "bc", "bison", "flex",
+        "gcc", "make", "bc", "bison", "flex",
         "openssl-devel", "elfutils-libelf-devel", "elfutils-devel",
         "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod", "dwarves",
         "python3", "python3-devel", "perl", "perl-devel", "m4",
@@ -54,7 +54,7 @@ bool rpm_install_dependencies(void)
 
     char *const sudo_arguments[] = {
         "sudo", "dnf", "install", "-y",
-        "@development-tools", "gcc", "make", "bc", "bison", "flex",
+        "gcc", "make", "bc", "bison", "flex",
         "openssl-devel", "elfutils-libelf-devel", "elfutils-devel",
         "ncurses-devel", "rpm-build", "rsync", "cpio", "kmod", "dwarves",
         "python3", "python3-devel", "perl", "perl-devel", "m4",
