@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
+#include "extract.h"
 
 static bool has_suffix(const char *text, const char *suffix)
 {
@@ -42,5 +43,11 @@ int main(int argc, char *argv[])
     }
 
     printf("Gevonden: %s (%lld bytes)\n", path, (long long)info.st_size);
+        if (!extract_tarball(path, "work")) {
+        fprintf(stderr, "Uitpakken van %s is mislukt\n", path);
+        return EXIT_FAILURE;
+    }
+
+    printf("Uitgepakt in work/\n");
     return EXIT_SUCCESS;
 }
