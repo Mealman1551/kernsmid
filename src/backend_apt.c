@@ -22,7 +22,7 @@ bool apt_install_dependencies(void)
 {
     char *const arguments[] = {
         "pkexec", "/usr/bin/apt-get", "install", "-y",
-        "build-essential", "bc", "bison", "flex",
+        "build-essential", "bc", "bison", "flex", "gawk",
         "libssl-dev", "libelf-dev", "libdw-dev", "libncurses-dev",
         "dwarves", "debhelper", "rsync", "cpio", "kmod", "python3", "xz-utils",
         NULL

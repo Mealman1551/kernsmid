@@ -15,13 +15,18 @@ $(TARGET): $(SOURCES) $(HEADERS)
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) $(SOURCES) -o $(TARGET)
 
-test: build/distro_test build/rpm_backend_test
+test: build/distro_test build/apt_backend_test build/rpm_backend_test
 	build/distro_test
+	build/apt_backend_test
 	build/rpm_backend_test
 
 build/distro_test: tests/distro_test.c src/distro.c src/distro.h
 	mkdir -p $(@D)
 	$(CC) $(CFLAGS) tests/distro_test.c src/distro.c -o $@
+
+build/apt_backend_test: tests/apt_backend_test.c src/backend_apt.c src/backend_apt.h src/process.h
+	mkdir -p $(@D)
+	$(CC) $(CFLAGS) tests/apt_backend_test.c src/backend_apt.c -o $@
 
 build/rpm_backend_test: tests/rpm_backend_test.c src/backend_rpm.c src/backend_rpm.h src/process.h
 	mkdir -p $(@D)
