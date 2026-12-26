@@ -28,4 +28,4 @@ build/rpm_backend_test: tests/rpm_backend_test.c src/backend_rpm.c src/backend_r
 	$(CC) $(CFLAGS) tests/rpm_backend_test.c src/backend_rpm.c -o $@
 
 clean:
-	rm -rf build
+	rm -rf build work build.log

@@ -13,6 +13,16 @@ Fedora/RHEL-based systems.
 make
 ```
 
+To remove the compiled program, extracted kernel sources, build artifacts, and
+generated packages:
+
+```sh
+make clean
+```
+
+This removes `build/`, `work/`, and `build.log`. It does not delete the source
+tarball passed to Kernsmid.
+
 ### Debian
 
 Install the C compiler and build tools:
