@@ -12,7 +12,7 @@ static bool join_path(char *result, size_t size, const char *left, const char *r
     int length = snprintf(result, size, "%s%s", left, right);
 
     if (length < 0 || (size_t)length >= size) {
-        fprintf(stderr, "Pad is te lang\n");
+        fprintf(stderr, "Path is too long\n");
         return false;
     }
 
@@ -36,18 +36,25 @@ bool configure_kernel(const char *source_dir)
         !join_path(new_config, sizeof new_config, source_dir, "/.config") ||
         !join_path(config_tool, sizeof config_tool, source_dir, "/scripts/config")) {
         return false;
-        }
+    }
 
-        char *const copy[] = { "cp", "--", current_config, new_config, NULL };
-
-    char *const clear_keys[] = {
+    char *const copy[] = { "cp", "--", current_config, new_config, NULL };
+    
+    char *const config_changes[] = {
         config_tool, "--file", new_config,
         "--set-str", "SYSTEM_TRUSTED_KEYS", "",
         "--set-str", "SYSTEM_REVOCATION_KEYS", "",
+        "--set-str", "EFI_SBAT_FILE", "",
+        "--disable", "DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT",
+        "--disable", "DEBUG_INFO_DWARF4",
+        "--disable", "DEBUG_INFO_DWARF5",
+        "--enable", "DEBUG_INFO_NONE",
         NULL
     };
 
-    char *const update[] = { "make", "-C", (char *)source_dir, "olddefconfig", NULL };
+    char *const update[] = { "make", "olddefconfig", NULL };
 
-    return process_run(copy) && process_run(clear_keys) && process_run(update);
+    return process_run(copy) &&
+           process_run(config_changes) &&
+           process_run_in_directory(update, source_dir);
 }

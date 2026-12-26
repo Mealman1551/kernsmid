@@ -8,14 +8,14 @@ static bool confirm(void)
 {
     char answer[16];
 
-    printf("Installeren? [j/N] ");
+    printf("Install? [y/N] ");
     fflush(stdout);
 
     if (fgets(answer, sizeof answer, stdin) == NULL) {
         return false;
     }
 
-    return answer[0] == 'j' || answer[0] == 'J';
+    return answer[0] == 'y' || answer[0] == 'Y';
 }
 
 bool apt_install_dependencies(void)
@@ -28,7 +28,7 @@ bool apt_install_dependencies(void)
         NULL
     };
 
-    printf("Deze pakketten zijn nodig:\n");
+    printf("These packages are required:\n");
 
     for (size_t i = 4; arguments[i] != NULL; i++) {
         printf("  %s\n", arguments[i]);

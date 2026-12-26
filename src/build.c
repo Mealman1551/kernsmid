@@ -39,9 +39,9 @@ bool build_kernel(const char *source_dir, enum distro_family family)
     snprintf(jobs, sizeof jobs, "-j%ld", processors);
 
     char *const arguments[] = {
-        "make", "-C", (char *)source_dir, jobs, (char *)target,
+        "make", jobs, (char *)target,
         NULL
     };
 
-    return process_run(arguments);
+    return process_run_in_directory(arguments, source_dir);
 }
