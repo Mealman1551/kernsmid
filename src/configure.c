@@ -40,16 +40,20 @@ bool configure_kernel(const char *source_dir)
 
     char *const copy[] = { "cp", "--", current_config, new_config, NULL };
 
-    char *const clear_keys[] = {
+    char *const config_changes[] = {
         config_tool, "--file", new_config,
         "--set-str", "SYSTEM_TRUSTED_KEYS", "",
         "--set-str", "SYSTEM_REVOCATION_KEYS", "",
+        "--disable", "DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT",
+        "--disable", "DEBUG_INFO_DWARF4",
+        "--disable", "DEBUG_INFO_DWARF5",
+        "--enable", "DEBUG_INFO_NONE",
         NULL
     };
 
     char *const update[] = { "make", "olddefconfig", NULL };
 
     return process_run(copy) &&
-           process_run(clear_keys) &&
+           process_run(config_changes) &&
            process_run_in_directory(update, source_dir);
 }
