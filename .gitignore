@@ -5,3 +5,4 @@
 *.rpm
 /work/
 build.log
+/kernel/

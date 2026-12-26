@@ -9,6 +9,7 @@
 #include "configure.h"
 #include "distro.h"
 #include "extract.h"
+#include "collect.h"
 
 static bool has_suffix(const char *text, const char *suffix)
 {
@@ -92,6 +93,11 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
 
-    printf("Done. Packages are located in work/\n");
+        if (!collect_packages(source_dir, family, "kernel")) {
+        fprintf(stderr, "Failed to collect packages\n");
+        return EXIT_FAILURE;
+    }
+
+    printf("Done. Packages are located in kernel/\n");
     return EXIT_SUCCESS;
 }
