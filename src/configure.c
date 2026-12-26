@@ -39,11 +39,12 @@ bool configure_kernel(const char *source_dir)
     }
 
     char *const copy[] = { "cp", "--", current_config, new_config, NULL };
-
+    
     char *const config_changes[] = {
         config_tool, "--file", new_config,
         "--set-str", "SYSTEM_TRUSTED_KEYS", "",
         "--set-str", "SYSTEM_REVOCATION_KEYS", "",
+        "--set-str", "EFI_SBAT_FILE", "",
         "--disable", "DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT",
         "--disable", "DEBUG_INFO_DWARF4",
         "--disable", "DEBUG_INFO_DWARF5",
