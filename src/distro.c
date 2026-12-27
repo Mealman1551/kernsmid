@@ -20,7 +20,11 @@ static enum distro_family family_from_id(const char *id)
         return DISTRO_FEDORA;
     }
 
-    if (strcmp(id, "arch") == 0) {
+    if (strcmp(id, "arch") == 0 ||
+        strcmp(id, "manjaro") == 0 ||
+        strcmp(id, "endeavouros") == 0 ||
+        strcmp(id, "artix") == 0 ||
+        strcmp(id, "cachyos") == 0) {
         return DISTRO_ARCH;
     }
 
