@@ -4,6 +4,7 @@
 #include <string.h>
 #include <sys/stat.h>
 #include "backend_apt.h"
+#include "backend_arch.h"
 #include "backend_rpm.h"
 #include "build.h"
 #include "configure.h"
@@ -62,6 +63,10 @@ int main(int argc, char *argv[])
         return EXIT_FAILURE;
     }
     if (family == DISTRO_FEDORA && !rpm_install_dependencies()) {
+        fprintf(stderr, "Dependencies were not installed\n");
+        return EXIT_FAILURE;
+    }
+    if (family == DISTRO_ARCH && !arch_install_dependencies()) {
         fprintf(stderr, "Dependencies were not installed\n");
         return EXIT_FAILURE;
     }

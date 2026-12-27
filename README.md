@@ -2,10 +2,10 @@
 
 Compile and install Linux kernels from a source tarball.
 
-Supported distributions: Debian, Ubuntu, Linux Mint, Fedora, RHEL,
-Rocky Linux, CentOS, and AlmaLinux. The program builds DEB packages on
-Debian-, Ubuntu-, and Mint-based systems, and RPM packages on
-Fedora/RHEL-based systems.
+Supported distributions: Debian, Ubuntu, Linux Mint, Arch Linux, Arch
+derivatives, Fedora, RHEL, Rocky Linux, CentOS, and AlmaLinux. The program
+builds DEB packages on Debian-, Ubuntu-, and Mint-based systems, RPM packages
+on Fedora/RHEL-based systems, and Arch packages on Arch-based systems.
 
 ## Build
 
@@ -71,6 +71,21 @@ At runtime, Kernsmid asks for permission to install kernel build dependencies
 as individual packages through `pkexec` or `sudo` and `dnf`. RHEL and Rocky
 Linux may require additional repositories for some dependencies (for example,
 CRB on RHEL/Rocky 9).
+
+### Arch Linux
+
+Install the C compiler and tools required to build Kernsmid:
+
+```sh
+sudo pacman -S --needed base-devel gcc make
+```
+
+Arch derivatives such as Manjaro, EndeavourOS, Artix, and CachyOS are
+recognized through their Arch distribution identity or `ID_LIKE=arch`.
+
+Before building, Kernsmid searches the running kernel's config in `/boot`,
+`/lib/modules`, and `/usr/lib/modules`. If no existing config is available,
+it generates a default kernel config with `make defconfig`.
 
 ## Run
 

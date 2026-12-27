@@ -11,7 +11,9 @@ int main(void)
         "build/kernsmid-rhel-os-release",
         "build/kernsmid-debian-os-release",
         "build/kernsmid-ubuntu-os-release",
-        "build/kernsmid-mint-os-release"
+        "build/kernsmid-mint-os-release",
+        "build/kernsmid-arch-os-release",
+        "build/kernsmid-manjaro-os-release"
     };
     enum distro_family expected[] = {
         DISTRO_FEDORA,
@@ -19,10 +21,12 @@ int main(void)
         DISTRO_FEDORA,
         DISTRO_DEBIAN,
         DISTRO_DEBIAN,
-        DISTRO_DEBIAN
+        DISTRO_DEBIAN,
+        DISTRO_ARCH,
+        DISTRO_ARCH
     };
 
-    for (size_t i = 0; i < 6; i++) {
+    for (size_t i = 0; i < 8; i++) {
         FILE *file = fopen(files[i], "w");
 
         if (file == NULL) {
@@ -45,6 +49,12 @@ int main(void)
             break;
         case 4:
             fputs("NAME=\"Ubuntu\"\nID=ubuntu\nID_LIKE=debian\n", file);
+            break;
+        case 6:
+            fputs("NAME=\"Arch Linux\"\nID=arch\n", file);
+            break;
+        case 7:
+            fputs("NAME=\"Manjaro Linux\"\nID=manjaro\nID_LIKE=arch\n", file);
             break;
         default:
             fputs("NAME=\"Linux Mint\"\nID=linuxmint\nID_LIKE=\"ubuntu debian\"\n", file);
