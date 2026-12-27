@@ -1,6 +1,7 @@
 #include "configure.h"
 
 #include <stdio.h>
+#include <sys/stat.h>
 #include <sys/utsname.h>
 
 #include "process.h"
@@ -19,6 +20,30 @@ static bool join_path(char *result, size_t size, const char *left, const char *r
     return true;
 }
 
+static bool regular_file_exists(const char *path)
+{
+    struct stat info;
+    return stat(path, &info) == 0 && S_ISREG(info.st_mode);
+}
+
+static bool find_current_config(char *result, size_t size, const char *release)
+{
+    char candidates[4][PATH_SIZE];
+
+    snprintf(candidates[0], sizeof candidates[0], "/boot/config-%s", release);
+    snprintf(candidates[1], sizeof candidates[1], "/boot/config");
+    snprintf(candidates[2], sizeof candidates[2], "/usr/lib/modules/%s/build/.config", release);
+    snprintf(candidates[3], sizeof candidates[3], "/lib/modules/%s/build/.config", release);
+    for (size_t i = 0; i < 4; i++) {
+        if (regular_file_exists(candidates[i])) {
+            snprintf(result, size, "%s", candidates[i]);
+            return true;
+        }
+    }
+
+    return false;
+}
+
 bool configure_kernel(const char *source_dir)
 {
     struct utsname system_info;
@@ -32,13 +57,10 @@ bool configure_kernel(const char *source_dir)
     char new_config[PATH_SIZE];
     char config_tool[PATH_SIZE];
 
-    if (!join_path(current_config, sizeof current_config, "/boot/config-", system_info.release) ||
-        !join_path(new_config, sizeof new_config, source_dir, "/.config") ||
+    if (!join_path(new_config, sizeof new_config, source_dir, "/.config") ||
         !join_path(config_tool, sizeof config_tool, source_dir, "/scripts/config")) {
         return false;
     }
-
-    char *const copy[] = { "cp", "--", current_config, new_config, NULL };
     
     char *const config_changes[] = {
         config_tool, "--file", new_config,
@@ -54,7 +76,19 @@ bool configure_kernel(const char *source_dir)
 
     char *const update[] = { "make", "olddefconfig", NULL };
 
-    return process_run(copy) &&
+    bool configured = true;
+
+    if (find_current_config(current_config, sizeof current_config, system_info.release)) {
+        char *const copy[] = { "cp", "--", current_config, new_config, NULL };
+        printf("Using existing kernel config: %s\n", current_config);
+        configured = process_run(copy);
+    } else {
+        printf("No existing kernel config found; generating a default config\n");
+        char *const default_config[] = { "make", "defconfig", NULL };
+        configured = process_run_in_directory(default_config, source_dir);
+    }
+
+    return configured &&
            process_run(config_changes) &&
            process_run_in_directory(update, source_dir);
 }

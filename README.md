@@ -83,6 +83,10 @@ sudo pacman -S --needed base-devel gcc make
 Arch derivatives such as Manjaro, EndeavourOS, Artix, and CachyOS are
 recognized through their Arch distribution identity or `ID_LIKE=arch`.
 
+Before building, Kernsmid searches the running kernel's config in `/boot`,
+`/lib/modules`, and `/usr/lib/modules`. If no existing config is available,
+it generates a default kernel config with `make defconfig`.
+
 ## Run
 
 ```
